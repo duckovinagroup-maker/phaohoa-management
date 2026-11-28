@@ -14,6 +14,8 @@ export default function OrdersPage() {
   const [selected, setSelected] = useState<Order | null>(null)
   const [items, setItems] = useState<any[]>([])
 
+  const newWebOrders = orders.filter(o => o.status === 'new' && o.order_code.startsWith('PH')).length
+
   useEffect(() => { loadOrders() }, [])
 
   async function loadOrders() {
@@ -43,7 +45,16 @@ export default function OrdersPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-gray-800 mb-6">📋 Quản lý đơn hàng</h1>
+      <h1 className="text-2xl font-bold text-gray-800 mb-4">📋 Quản lý đơn hàng</h1>
+      {newWebOrders > 0 && (
+        <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 mb-4 flex items-center gap-3">
+          <span className="text-2xl">🌐</span>
+          <div>
+            <div className="font-semibold text-blue-700">Có {newWebOrders} đơn hàng mới từ website!</div>
+            <div className="text-sm text-blue-600">Khách đặt qua trang giới thiệu sản phẩm — cần liên hệ xác nhận</div>
+          </div>
+        </div>
+      )}
 
       {/* Filters */}
       <div className="bg-white rounded-xl p-4 shadow-sm mb-4 flex gap-3 flex-wrap">
@@ -78,7 +89,10 @@ export default function OrdersPage() {
               <tr><td colSpan={7} className="text-center py-10 text-gray-400">Không có đơn hàng nào</td></tr>
             ) : filtered.map((o, i) => (
               <tr key={o.id} style={{background: i % 2 === 0 ? 'white' : '#fafafa'}} className="border-b border-gray-50">
-                <td className="px-4 py-3 font-mono text-xs text-gray-500">{o.order_code}</td>
+                <td className="px-4 py-3 font-mono text-xs text-gray-500">
+                  {o.order_code}
+                  {o.order_code.startsWith('PH') && <div className="text-blue-500 text-xs mt-0.5">🌐 Website</div>}
+                </td>
                 <td className="px-4 py-3">
                   <div className="font-medium text-gray-800">{o.customer_name}</div>
                   {o.customer_phone && <div className="text-xs text-gray-400">{o.customer_phone}</div>}
@@ -114,6 +128,7 @@ export default function OrdersPage() {
               <div className="flex justify-between"><span className="text-gray-500">Thanh toán:</span><span>{selected.payment_method === 'cash' ? 'Tiền mặt' : 'Chuyển khoản'}</span></div>
               <div className="flex justify-between"><span className="text-gray-500">Giảm giá:</span><span>{selected.discount.toLocaleString('vi-VN')}₫</span></div>
               <div className="flex justify-between font-bold border-t pt-2"><span>Tổng cộng:</span><span style={{color: '#c8102e'}}>{selected.final_amount.toLocaleString('vi-VN')}₫</span></div>
+              {selected.note && <div className="mt-2 p-3 bg-blue-50 rounded-lg text-xs text-blue-700 whitespace-pre-line"><strong>📝 Ghi chú:</strong><br/>{selected.note}</div>}
             </div>
             <div className="border rounded-lg overflow-hidden mb-4">
               <table className="w-full text-xs">

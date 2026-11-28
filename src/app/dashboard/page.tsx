@@ -55,6 +55,18 @@ export default function DashboardPage() {
 
   return (
     <div>
+      {recentOrders.filter(o => o.status === 'new' && o.order_code?.startsWith('PH')).length > 0 && (
+        <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 mb-5 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <span className="text-2xl">🌐</span>
+            <div>
+              <div className="font-semibold text-blue-700">Có đơn hàng mới từ website!</div>
+              <div className="text-sm text-blue-600">Khách đặt qua trang giới thiệu — cần liên hệ xác nhận</div>
+            </div>
+          </div>
+          <a href="/dashboard/orders" className="text-sm font-semibold text-blue-700 border border-blue-300 rounded-lg px-3 py-1.5 hover:bg-blue-100">Xem ngay →</a>
+        </div>
+      )}
       <div className="flex items-center justify-between mb-6">
         <div>
           <h1 className="text-2xl font-bold text-gray-800">Tổng quan</h1>
