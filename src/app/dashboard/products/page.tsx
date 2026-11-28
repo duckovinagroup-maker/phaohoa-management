@@ -16,11 +16,11 @@ export default function ProductsPage() {
 
   async function loadData() {
     setLoading(true)
-    const [{ data: prods }, { data: cats }] = await Promise.all([
-      supabase.from('products').select('*').order('id', { ascending: false }),
-      supabase.from('categories').select('*'),
-    ])
+    const { data: prods, error } = await supabase.from('products').select('*').order('id', { ascending: false })
+    if (error) console.error('Products error:', error)
+    console.log('Products loaded:', prods?.length, prods)
     setProducts(prods || [])
+    const { data: cats } = await supabase.from('categories').select('*')
     setCategories(cats || [])
     setLoading(false)
   }
