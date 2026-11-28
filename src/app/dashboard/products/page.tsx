@@ -17,7 +17,7 @@ export default function ProductsPage() {
   async function loadData() {
     setLoading(true)
     const [{ data: prods }, { data: cats }] = await Promise.all([
-      supabase.from('products').select('*, categories(name)').order('id', { ascending: false }),
+      supabase.from('products').select('*').order('id', { ascending: false }),
       supabase.from('categories').select('*'),
     ])
     setProducts(prods || [])
